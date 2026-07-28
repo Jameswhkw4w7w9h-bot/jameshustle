@@ -1,0 +1,10 @@
+{
+  "name": "claudeexpert-course-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ClaudeExpert — one day, SkillsFuture funded Claude course landing page.",
+  "scripts": {
+    "dev": "npx serve . -l 3000",
+    "start": "npx serve ."
+  }
+}

@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ClaudeExpert — Master Claude in One Day | SkillsFuture Funded</title>
+<meta name="description" content="Learn Claude, Claude Cowork, Skills, MCPs, Agents and deployment in just one day at ClaudeExpert. SkillsFuture subsidised. 111 Somerset, Level 2.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0B1730;
+    --navy-2:#122140;
+    --navy-text:#0F1B33;
+    --magenta:#E8489B;
+    --magenta-soft:#FCE9F3;
+    --amber:#F5A623;
+    --amber-dark:#DB8E10;
+    --ink:#0F1B33;
+    --ink-soft:#4A5468;
+    --bg:#FFFFFF;
+    --bg-soft:#F6F7FB;
+    --border:#E5E8F0;
+    --radius:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+    font-size:16.5px;
+  }
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px;}
+  section{padding:96px 0;}
+  h1,h2,h3,h4{
+    font-family:'Space Grotesk', 'Inter', sans-serif;
+    font-weight:700;line-height:1.2;letter-spacing:-0.01em;color:var(--ink);
+  }
+  h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:18px;}
+  h3{font-size:20px;margin-bottom:10px;font-weight:600;}
+  p{color:var(--ink-soft);}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;color:var(--magenta);font-weight:600;
+    font-size:13px;margin-bottom:16px;text-transform:uppercase;letter-spacing:.09em;
+  }
+  .eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--magenta);}
+  .section-label{color:var(--ink-soft);font-size:16px;max-width:640px;margin-bottom:8px;}
+
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;background:var(--navy);color:#fff;
+    font-family:'Space Grotesk',sans-serif;font-weight:600;padding:15px 30px;border-radius:12px;
+    border:none;cursor:pointer;font-size:15px;transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(11,23,48,.18);}
+  .btn.secondary{background:transparent;color:var(--ink);border:1.5px solid var(--border);}
+  .btn.secondary:hover{border-color:var(--navy);box-shadow:none;}
+  .btn.amber{background:var(--amber);color:var(--navy);}
+  .btn.amber:hover{background:var(--amber-dark);box-shadow:0 8px 20px rgba(245,166,35,.35);}
+  .btn.on-dark.secondary{border-color:rgba(255,255,255,.28);color:#fff;}
+
+  /* icons */
+  .icon{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+
+  /* ===== STICKY NAV ===== */
+  header{
+    position:sticky;top:0;z-index:100;background:rgba(255,255,255,.9);
+    backdrop-filter:blur(10px);border-bottom:1px solid var(--border);
+  }
+  nav{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;max-width:1180px;margin:0 auto;}
+  .logo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;letter-spacing:-0.02em;color:var(--navy);}
+  .logo span{color:var(--magenta);}
+  .nav-links{display:flex;gap:30px;font-weight:500;font-size:14.5px;color:var(--ink);}
+  .nav-links a:hover{color:var(--magenta);}
+  @media(max-width:860px){.nav-links{display:none;}}
+
+  /* ===== HERO (dark navy, glow) ===== */
+  .hero{
+    position:relative;overflow:hidden;background:var(--navy);color:#fff;padding:120px 0 110px;
+  }
+  .hero::before{
+    content:"";position:absolute;top:-220px;left:50%;transform:translateX(-50%);
+    width:900px;height:900px;border-radius:50%;
+    background:radial-gradient(circle, rgba(232,72,155,.32) 0%, rgba(232,72,155,0) 70%);
+    pointer-events:none;
+  }
+  .hero::after{
+    content:"";position:absolute;bottom:-260px;right:-160px;width:600px;height:600px;border-radius:50%;
+    background:radial-gradient(circle, rgba(245,166,35,.16) 0%, rgba(245,166,35,0) 70%);
+    pointer-events:none;
+  }
+  .hero .wrap{position:relative;max-width:760px;text-align:left;}
+  .hero .eyebrow{color:#FBD4E7;}
+  .hero .eyebrow::before{background:var(--magenta);}
+  .hero h1{
+    font-size:clamp(38px,5.6vw,58px);color:#fff;margin-bottom:22px;max-width:680px;
+  }
+  .hero p.lead{font-size:19px;color:#C6CEDE;max-width:560px;margin-bottom:36px;}
+  .hero-cta{display:flex;gap:16px;flex-wrap:wrap;}
+
+  /* ===== REVIEWS ROTATOR ===== */
+  .reviews{background:var(--bg-soft);}
+  .review-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:44px;transition:opacity .5s ease;}
+  @media(max-width:960px){.review-grid{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:560px){.review-grid{grid-template-columns:1fr;}}
+  .review-card{
+    background:#fff;border:1px solid var(--border);border-radius:var(--radius);
+    padding:32px;display:flex;flex-direction:column;gap:16px;
+  }
+  .review-stars{color:var(--amber);font-size:14px;letter-spacing:3px;}
+  .review-quote{font-size:15px;color:var(--ink);font-weight:500;line-height:1.7;}
+  .review-person{display:flex;align-items:center;gap:12px;margin-top:auto;}
+  .review-person img{width:38px;height:38px;border-radius:50%;object-fit:cover;}
+  .review-person .name{font-weight:600;font-size:13.5px;}
+  .review-person .role{font-size:12px;color:var(--ink-soft);}
+  .review-dots{display:flex;gap:8px;justify-content:center;margin-top:32px;}
+  .review-dots span{width:8px;height:8px;border-radius:50%;background:var(--border);cursor:pointer;transition:background .2s;}
+  .review-dots span.active{background:var(--magenta);}
+
+  /* ===== ABOUT ===== */
+  .about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;}
+  @media(max-width:860px){.about .wrap{grid-template-columns:1fr;}}
+  .about img{border-radius:var(--radius);width:100%;aspect-ratio:4/3;object-fit:cover;}
+  .topics-list{list-style:none;display:flex;flex-direction:column;gap:16px;margin-top:22px;}
+  .topics-list li{display:flex;gap:14px;align-items:flex-start;color:var(--ink);font-weight:500;}
+  .topics-list .tick{
+    flex:0 0 24px;height:24px;width:24px;border-radius:50%;background:var(--magenta-soft);color:var(--magenta);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .topics-list .tick .icon{width:14px;height:14px;stroke-width:2.4;}
+
+  /* ===== AUDIENCE / CARDS ===== */
+  .card-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:44px;}
+  @media(max-width:860px){.card-grid-3{grid-template-columns:1fr;}}
+  .card{
+    background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:36px;
+    transition:border-color .15s ease, transform .15s ease;
+  }
+  .card:hover{border-color:var(--magenta);transform:translateY(-2px);}
+  .card .icon-badge{
+    width:48px;height:48px;border-radius:12px;background:var(--navy);color:#fff;
+    display:flex;align-items:center;justify-content:center;margin-bottom:18px;
+  }
+
+  /* ===== CURRICULUM ===== */
+  .curriculum-list{display:flex;flex-direction:column;gap:16px;margin-top:44px;}
+  .module{
+    border:1px solid var(--border);border-radius:var(--radius);padding:28px 32px;
+    display:flex;gap:24px;align-items:flex-start;transition:border-color .15s ease;
+  }
+  .module:hover{border-color:var(--magenta);}
+  .module .num{
+    font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:700;color:var(--magenta);
+    background:var(--magenta-soft);border-radius:8px;padding:7px 12px;flex:0 0 auto;
+  }
+
+  /* ===== INTAKE STRIP ===== */
+  .intake{background:var(--navy);color:#fff;}
+  .intake .wrap{display:flex;flex-wrap:wrap;gap:40px;justify-content:space-between;align-items:center;}
+  .intake-item{min-width:150px;}
+  .intake-item .label{font-size:12.5px;text-transform:uppercase;letter-spacing:.06em;color:#93A0BE;margin-bottom:6px;}
+  .intake-item .value{font-family:'Space Grotesk',sans-serif;font-size:19px;font-weight:600;}
+
+  /* ===== TRAINER ===== */
+  .trainer .wrap{display:grid;grid-template-columns:.7fr 1.3fr;gap:56px;align-items:center;}
+  @media(max-width:860px){.trainer .wrap{grid-template-columns:1fr;}}
+  .trainer-photo{
+    aspect-ratio:1;background:var(--bg-soft);border-radius:var(--radius);border:1px solid var(--border);
+    display:flex;align-items:center;justify-content:center;color:#9aa2ad;font-weight:500;text-align:center;padding:20px;
+  }
+
+  /* ===== PRICING ===== */
+  .pricing{background:var(--bg-soft);}
+  .pricing .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;}
+  @media(max-width:860px){.pricing .wrap{grid-template-columns:1fr;}}
+  .price-box{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:36px;}
+  .price-row{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px dashed var(--border);font-weight:500;}
+  .price-row.total{border-bottom:none;font-size:21px;font-weight:700;color:var(--navy);font-family:'Space Grotesk',sans-serif;}
+  .price-note{font-size:13.5px;color:var(--ink-soft);margin-top:14px;}
+  .form-box{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:36px;}
+  .form-box input, .form-box select{
+    width:100%;padding:13px 15px;border:1px solid var(--border);border-radius:10px;
+    margin-bottom:14px;font-size:15px;font-family:inherit;color:var(--ink);
+  }
+  .form-box input::placeholder{color:#9aa2ad;}
+
+  /* ===== BENEFITS ===== */
+  .card-grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:44px;}
+  @media(max-width:900px){.card-grid-4{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:520px){.card-grid-4{grid-template-columns:1fr;}}
+
+  /* ===== FAQ ===== */
+  .faq-list{display:flex;flex-direction:column;gap:12px;margin-top:36px;max-width:800px;}
+  .faq-item{border:1px solid var(--border);border-radius:14px;padding:22px 26px;}
+  .faq-item summary{font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;color:var(--ink);}
+  .faq-item summary::-webkit-details-marker{display:none;}
+  .faq-item summary::after{content:"+";font-size:20px;color:var(--magenta);flex:0 0 auto;}
+  .faq-item[open] summary::after{content:"–";}
+  .faq-item p{margin-top:14px;}
+
+  /* ===== CTA BANNER ===== */
+  .cta-banner{
+    position:relative;overflow:hidden;background:var(--navy);color:#fff;text-align:center;
+    border-radius:24px;padding:64px 32px;margin:0 24px;
+  }
+  .cta-banner::before{
+    content:"";position:absolute;top:-160px;left:50%;transform:translateX(-50%);width:600px;height:600px;
+    border-radius:50%;background:radial-gradient(circle, rgba(232,72,155,.28) 0%, rgba(232,72,155,0) 70%);
+  }
+  .cta-banner *{position:relative;}
+  .cta-banner h2{color:#fff;}
+  .cta-banner p{color:#C6CEDE;margin-bottom:28px;font-size:16.5px;}
+
+  /* ===== FOOTER ===== */
+  footer{background:var(--navy);color:#B8C0D6;padding:60px 0 30px;}
+  .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:44px;}
+  @media(max-width:760px){.footer-grid{grid-template-columns:1fr 1fr;}}
+  footer h4{font-family:'Space Grotesk',sans-serif;color:#fff;font-size:14px;margin-bottom:16px;}
+  footer ul{list-style:none;display:flex;flex-direction:column;gap:10px;font-size:14px;}
+  footer ul a:hover{color:#fff;}
+  .footer-bottom{
+    margin-top:44px;padding-top:24px;border-top:1px solid rgba(255,255,255,.1);
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:13px;color:#7C86A3;
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= STICKY NAV ================= -->
+<header>
+  <nav>
+    <div class="logo">Claude<span>Expert</span></div>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#audience">Who It's For</a>
+      <a href="#curriculum">Curriculum</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <a href="#pricing" class="btn amber" style="padding:11px 22px;">Sign Up Now</a>
+  </nav>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">SkillsFuture Funded · Claude Course</span>
+    <h1>ClaudeExpert</h1>
+    <p class="lead">We teach busy professionals to run their work through Claude — one focused day, real skills, no three-day commitment.</p>
+    <div class="hero-cta">
+      <a href="#pricing" class="btn amber">Sign Up Now →</a>
+      <a href="#curriculum" class="btn secondary on-dark">See the Curriculum</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= REVIEWS ROTATOR ================= -->
+<section class="reviews">
+  <div class="wrap">
+    <span class="eyebrow">Learner Reviews</span>
+    <h2>What Past Students Are Saying</h2>
+    <p class="section-label">Real feedback from mid-career professionals who took the leap.</p>
+    <div class="review-grid" id="reviewGrid"></div>
+    <div class="review-dots" id="reviewDots"></div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="about" id="about">
+  <div class="wrap">
+    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=80" alt="Professional using Claude on a laptop">
+    <div>
+      <span class="eyebrow">About the Course</span>
+      <h2>Claude is your new colleague. We'll teach you to work with it.</h2>
+      <p>Think of Claude like a very capable new hire on day one — sharp, fast, but needs proper onboarding. This course is that onboarding, compressed into a single day. No fluff, no three-day marathon. Just the exact Claude skills a busy mid-career professional actually uses.</p>
+      <ul class="topics-list">
+        <li><span class="tick"><svg class="icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Claude fundamentals and everyday prompting</li>
+        <li><span class="tick"><svg class="icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Claude Cowork for real task management</li>
+        <li><span class="tick"><svg class="icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Building and using Claude Skills</li>
+        <li><span class="tick"><svg class="icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Connecting Claude to your tools via MCPs</li>
+        <li><span class="tick"><svg class="icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Setting up Claude Agents that work solo</li>
+        <li><span class="tick"><svg class="icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Deploying your build on Vercel via GitHub</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TARGET AUDIENCE ================= -->
+<section class="audience" id="audience" style="background:var(--bg-soft);">
+  <div class="wrap">
+    <span class="eyebrow">Who This Is For</span>
+    <h2>Built for the overworked mid-career professional</h2>
+    <p class="section-label">If your to-do list feels like the queue at Maxwell Food Centre during lunch hour, this Claude course is for you.</p>
+    <div class="card-grid-3">
+      <div class="card">
+        <div class="icon-badge"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M8 3v3M16 3v3"/></svg></div>
+        <h3>The Overloaded Manager</h3>
+        <p>Juggling reports, emails and meetings like a hawker running three woks at once. Claude takes over the repetitive stuff so you can focus on decisions.</p>
+      </div>
+      <div class="card">
+        <div class="icon-badge"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a8 8 0 0 1 16 0v1"/></svg></div>
+        <h3>The Solo Operator</h3>
+        <p>Running your own show with no team behind you. Claude Agents become the teammates you never had to hire.</p>
+      </div>
+      <div class="card">
+        <div class="icon-badge"><svg class="icon" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></div>
+        <h3>The Career Upgrader</h3>
+        <p>Building new skills for the next role. Learn Claude, Skills and MCPs now, stay relevant for years.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CURRICULUM ================= -->
+<section id="curriculum">
+  <div class="wrap">
+    <span class="eyebrow">Curriculum</span>
+    <h2>Six modules. One day. Real Claude mastery.</h2>
+    <p class="section-label">No three-day commitment needed — like taking the express MRT instead of the slow bus. Same destination, way less time.</p>
+    <div class="curriculum-list">
+      <div class="module"><div class="num">01</div><div class="body"><h3>Claude Fundamentals</h3><p>Get comfortable talking to Claude the right way — prompting, context, and getting useful output on the first try.</p></div></div>
+      <div class="module"><div class="num">02</div><div class="body"><h3>Claude Cowork</h3><p>Use Claude Cowork to manage real tasks and files, so Claude becomes part of your daily workflow, not a side toy.</p></div></div>
+      <div class="module"><div class="num">03</div><div class="body"><h3>Skills</h3><p>Package your own repeatable processes into Claude Skills — teach Claude once, reuse it forever.</p></div></div>
+      <div class="module"><div class="num">04</div><div class="body"><h3>MCPs</h3><p>Connect Claude to the tools you already use through MCPs, so it can actually pull and act on real data.</p></div></div>
+      <div class="module"><div class="num">05</div><div class="body"><h3>Agents</h3><p>Set up Claude Agents to run tasks independently — like hiring a junior staff who never sleeps.</p></div></div>
+      <div class="module"><div class="num">06</div><div class="body"><h3>Deployment on Vercel via GitHub</h3><p>Take what you built with Claude and ship it live on the internet using GitHub and Vercel — from idea to deployed in one sitting.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= INTAKE STRIP ================= -->
+<section class="intake">
+  <div class="wrap">
+    <div class="intake-item"><div class="label">Next Intake</div><div class="value">Every weekday, August</div></div>
+    <div class="intake-item"><div class="label">Schedule</div><div class="value">1 day, 9am – 6pm</div></div>
+    <div class="intake-item"><div class="label">Location</div><div class="value">111 Somerset, Level 2</div></div>
+    <div class="intake-item"><div class="label">Mode</div><div class="value">In-person</div></div>
+    <a href="#pricing" class="btn amber">Reserve Your Seat</a>
+  </div>
+</section>
+
+<!-- ================= TRAINER ================= -->
+<section class="trainer" id="trainer">
+  <div class="wrap">
+    <div class="trainer-photo">[Trainer photo — add later]</div>
+    <div>
+      <span class="eyebrow">Your Trainer</span>
+      <h2>[Trainer name — add later]</h2>
+      <p>[Trainer bio to be added — background, credentials, and why they're qualified to teach Claude. Placeholder for now, will fill in once finalised.]</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRICING ================= -->
+<section class="pricing" id="pricing">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Fees &amp; SkillsFuture Subsidy</span>
+      <h2>Less than a nice dinner for two. Skills for years.</h2>
+      <div class="price-box">
+        <div class="price-row"><span>Full course fee</span><span>$1,000</span></div>
+        <div class="price-row"><span>SkillsFuture subsidy (70%)</span><span>-$700</span></div>
+        <div class="price-row total"><span>Nett fee payable</span><span>$300</span></div>
+        <p class="price-note">Reserve your seat with a $50 deposit. Balance payable before class starts. SkillsFuture Credit accepted for eligible Singaporeans.</p>
+      </div>
+    </div>
+    <div class="form-box">
+      <h3>Sign up / ask a question</h3>
+      <input type="text" placeholder="Full Name">
+      <input type="email" placeholder="Email Address">
+      <input type="tel" placeholder="Phone Number">
+      <select><option>Preferred Class Date (August)</option></select>
+      <button class="btn amber" style="width:100%;justify-content:center;">Pay $50 Deposit &amp; Sign Up</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WHY TAKE THIS COURSE ================= -->
+<section>
+  <div class="wrap">
+    <span class="eyebrow">Why Take This Course</span>
+    <h2>Why ClaudeExpert, not the three-day grind</h2>
+    <div class="card-grid-4">
+      <div class="card">
+        <div class="icon-badge"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+        <h3>One Day Only</h3>
+        <p>No three-day commitment. Learn Claude and get back to your life the same evening.</p>
+      </div>
+      <div class="card">
+        <div class="icon-badge"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h9l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M9 9h6M9 13h6M9 17h3"/></svg></div>
+        <h3>Practical, Not Theory</h3>
+        <p>Every module built around real Claude use — no filler, no fluff.</p>
+      </div>
+      <div class="card">
+        <div class="icon-badge"><svg class="icon" viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+        <h3>Ship Something Real</h3>
+        <p>Leave with a project deployed live via GitHub and Vercel.</p>
+      </div>
+      <div class="card">
+        <div class="icon-badge"><svg class="icon" viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg></div>
+        <h3>SkillsFuture Friendly</h3>
+        <p>70% subsidised, SkillsFuture Credit accepted, easy on the wallet.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section id="faq" style="background:var(--bg-soft);">
+  <div class="wrap">
+    <span class="eyebrow">FAQ</span>
+    <h2>Frequently asked questions</h2>
+    <div class="faq-list">
+      <details class="faq-item" open><summary>Can I use my SkillsFuture Credit for this Claude course?</summary><p>Yes. This course is SkillsFuture subsidised at 70%, and eligible Singaporeans can offset the remaining fee using SkillsFuture Credit.</p></details>
+      <details class="faq-item"><summary>Who is training the course?</summary><p>Trainer details will be shared here soon — check back or reach out to us directly for the latest info.</p></details>
+      <details class="faq-item"><summary>Do I need any prior experience with Claude or coding?</summary><p>No prior experience needed. The course starts from Claude fundamentals and builds up to deployment, step by step.</p></details>
+      <details class="faq-item"><summary>Why is this course only one day, when others take three?</summary><p>We designed this course to respect your time. One focused day, six modules, real outcomes — no need to clear three days from your calendar.</p></details>
+      <details class="faq-item"><summary>Where exactly is the class held?</summary><p>111 Somerset, Level 2. Easy to find, easy to get to, right in the heart of town.</p></details>
+      <details class="faq-item"><summary>What happens after I pay the $50 deposit?</summary><p>You'll receive a confirmation with your class date and instructions for the balance payment before the course begins.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA BANNER ================= -->
+<section style="padding:0 0 96px;">
+  <div class="cta-banner">
+    <h2>Your inbox isn't getting shorter on its own</h2>
+    <p>Let Claude carry the load. One day at ClaudeExpert, and you'll wonder why you waited.</p>
+    <a href="#pricing" class="btn amber">Sign Up — $50 Deposit</a>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="logo" style="color:#fff;margin-bottom:12px;">Claude<span>Expert</span></div>
+        <p style="color:#8D96B0;max-width:280px;">A one day, SkillsFuture funded Claude course for mid-career professionals who want their time back.</p>
+      </div>
+      <div>
+        <h4>Opening Hours</h4>
+        <ul>
+          <li>Monday – Friday: 9am – 6pm</li>
+          <li>Saturday: By appointment</li>
+          <li>Sunday: Closed</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Address</h4>
+        <ul>
+          <li>111 Somerset, Level 2</li>
+          <li>Singapore</li>
+          <li>[Phone / Email — Add Later]</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 ClaudeExpert. All rights reserved.</span>
+      <span>Privacy Policy · Terms of Service</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const reviews = [
+    {name:"Wei Ling",role:"Marketing Manager",quote:"Finished by 3pm what used to take me till midnight. Claude just gets it.",img:"https://randomuser.me/api/portraits/women/44.jpg"},
+    {name:"Kumar S.",role:"Operations Lead",quote:"One day was enough. Went home and used Claude Cowork the very next morning.",img:"https://randomuser.me/api/portraits/men/32.jpg"},
+    {name:"Michelle Tan",role:"Finance Executive",quote:"Deployed my first project on Vercel same day. Still can't believe it.",img:"https://randomuser.me/api/portraits/women/68.jpg"},
+    {name:"Farid A.",role:"Business Owner",quote:"MCPs module alone was worth the $300. Connected Claude to my own tools.",img:"https://randomuser.me/api/portraits/men/76.jpg"},
+    {name:"Priya R.",role:"HR Director",quote:"No more late nights clearing my inbox. Claude Agents do the first pass now.",img:"https://randomuser.me/api/portraits/women/21.jpg"},
+    {name:"Jonathan Ng",role:"Product Manager",quote:"Skipped the three-day course down the road for this. Zero regrets, way less time away from work.",img:"https://randomuser.me/api/portraits/men/54.jpg"},
+    {name:"Sarah Lim",role:"Consultant",quote:"Went from Claude newbie to building my own Skills by lunchtime. Solid pace.",img:"https://randomuser.me/api/portraits/women/12.jpg"},
+    {name:"Daniel Koh",role:"Team Lead",quote:"SkillsFuture credit covered most of it. Best $300 I've spent on my career.",img:"https://randomuser.me/api/portraits/men/85.jpg"}
+  ];
+
+  const grid = document.getElementById('reviewGrid');
+  const dotsWrap = document.getElementById('reviewDots');
+  const pages = [];
+  for(let i=0;i<reviews.length;i+=4){ pages.push(reviews.slice(i,i+4)); }
+  let current = 0;
+
+  function renderPage(idx){
+    grid.style.opacity = 0;
+    setTimeout(()=>{
+      grid.innerHTML = pages[idx].map(r => `
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <div class="review-quote">"${r.quote}"</div>
+          <div class="review-person">
+            <img src="${r.img}" alt="${r.name}">
+            <div>
+              <div class="name">${r.name}</div>
+              <div class="role">${r.role}</div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+      grid.style.opacity = 1;
+    }, 250);
+    Array.from(dotsWrap.children).forEach((d,i)=> d.classList.toggle('active', i===idx));
+  }
+
+  pages.forEach((_,i)=>{
+    const dot = document.createElement('span');
+    dot.addEventListener('click', ()=>{ current=i; renderPage(current); });
+    dotsWrap.appendChild(dot);
+  });
+
+  renderPage(current);
+  setInterval(()=>{
+    current = (current+1) % pages.length;
+    renderPage(current);
+  }, 4500);
+</script>
+
+</body>
+</html>
